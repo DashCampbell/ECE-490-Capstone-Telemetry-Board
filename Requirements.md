@@ -70,9 +70,27 @@
 
 ### Estimated Minimum MCU Peripherals Needed:
 * At least 2x SPI interfaces.
-* At least 3x UART interfaces
+* At least 2x UART interfaces
 * At least 2x I2C interfaces.
-* 15+ GPIO pins.
+* At least 1x USB 2.0 interface
+* Pin Count:
+  * SPI: 2 * 4 = 8
+  * UART: 2 * 2 = 4
+  * I2C: 2 * 2 = 4
+  * USB 2.0: 1 * 2 = 2
+  * GPIOs (interrupts, resets, DIOs, etc.):
+    * Temperature Sensor: 1
+    * LoRa Module: 7
+    * GNSS: 3
+    * LED: 1
+  * SWD:
+    * SW Reset
+    * SWDIO
+    * SWCLK
+    * SWIM
+  * HSE Clock: 1
+  * **Total Pins**: 35 
+* Including power pins, the total required pin count will be over 40. Therefore, a minimum pin count of 48 is required, with a recommended pin count of 64.
 
 ## Main Board Components:
 PCB parts are not finalized.
@@ -83,10 +101,13 @@ PCB parts are not finalized.
 		* Low RAM (64 kb)
 	* [STM32G4x1](https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1.html)
 		* Has a USB 2.0 full speed data interface, so no USB to UART Serial converter required. Does not include a Lora Transceiver.
+		* [STM32G491RET6](https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32G491RET6/13592591) (64-LQFP)
 	* [STM32L4x2 series](https://www.digikey.ca/en/product-highlight/s/stmicroelectronics/stm32-l4)
-  	* Excel at low power consumption.
-    * Also supports USB 2.0
-    * Meets the minimum peripheral requirements.
+      * Excel at low power consumption.
+      * Also supports USB 2.0
+      * Meets the minimum peripheral requirements.
+      * [STM32L452CET6](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32L452CET6/18085411) (48-LQFP)
+      * [STM32L452RCT6](https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32L452RCT6/7313366) (64-LQFP) (512kb Flash, 160kb SRAM) (**Best Option**)
 * One external clock for the MCU.
 * A 3.3V Voltage Regulator:
 	* [AMS1117-3.3](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/5272_AMS1117-3.3.pdf)
