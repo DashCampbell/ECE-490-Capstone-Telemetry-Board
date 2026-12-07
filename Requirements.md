@@ -63,7 +63,7 @@
 * At least one UART and I2C connection to interface with a GNSS.
 * At least one SPI connection to interface with a LoRa transceiver.
 * Some GPIO pins to interface with sensors.  
-* One UART connection for USB-C.
+* One UART connection for USB-C. (Not needed if MCU supports USB 2.0)
 * One SPI connection to interface with a microSD card.
 * One GPIO pin to control an LED.
 * Easy to solder (LQFP package type or similar)
@@ -99,14 +99,14 @@ PCB parts are not finalized.
 		* Includes a built-in Lora Transceiver, but may not have enough peripherals. 
 		* Max clock speed is low (48 MHz)
 		* Low RAM (64 kb)
-	* [STM32G4x1](https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1.html)
+	* [~~STM32G4x1~~](https://www.st.com/en/microcontrollers-microprocessors/stm32g4x1.html)
 		* Has a USB 2.0 full speed data interface, so no USB to UART Serial converter required. Does not include a Lora Transceiver.
 		* [STM32G491RET6](https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32G491RET6/13592591) (64-LQFP)
 	* [STM32L4x2 series](https://www.digikey.ca/en/product-highlight/s/stmicroelectronics/stm32-l4)
       * Excel at low power consumption.
       * Also supports USB 2.0
       * Meets the minimum peripheral requirements.
-      * [STM32L452CET6](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32L452CET6/18085411) (48-LQFP)
+      * [~~STM32L452CET6~~](https://www.digikey.com/en/products/detail/stmicroelectronics/STM32L452CET6/18085411) (48-LQFP)
       * [STM32L452RCT6](https://www.digikey.ca/en/products/detail/stmicroelectronics/STM32L452RCT6/7313366) (64-LQFP) (512kb Flash, 160kb SRAM) (**Best Option**)
 * One external clock for the MCU.
 * A 3.3V Voltage Regulator:
@@ -116,9 +116,9 @@ PCB parts are not finalized.
 	* One USB to UART serial converter (if MCU does not have a USB interface)
 * LoRa:
 	* One LoRa Transceiver (SX1261, RM126x, etc).
-		* [DL-RFM69HC](https://www.digikey.ca/en/products/detail/sparkfun-electronics/13909/6023504) (RFM69HCW)
+		* [~~DL-RFM69HC~~](https://www.digikey.ca/en/products/detail/sparkfun-electronics/13909/6023504) (RFM69HCW)
 		  * [DL-RFM69HC Breakout Board](https://www.adafruit.com/product/3071)
-		* [Semtech SX1231](https://www.digikey.com/en/products/detail/semtech-corporation/SX1231IMLTRT/2207517)
+		* [~~Semtech SX1231~~](https://www.digikey.com/en/products/detail/semtech-corporation/SX1231IMLTRT/2207517)
 		* Final Pick: [RFM9x LoRa Packet](https://www.mouser.ca/en/ProductDetail/RF-Solutions/RFM95W-868S2?qs=OlC7AqGiEDnmrtVOomfBWA%3D%3D) ([datasheet](https://cdn.sparkfun.com/assets/a/e/7/e/b/RFM95_96_97_98W.pdf), [datasheet2](https://www.nicerf.com/pdf/lora127x-c1-100mw-lora-wireless-transceiver-module-v3.2.pdf))
 		  * Gets better range than the RFM69HCW. Typically 2km in line of sight, can go up to 20km with directional antennas.
 			* Already have a RFM9x dev board.
