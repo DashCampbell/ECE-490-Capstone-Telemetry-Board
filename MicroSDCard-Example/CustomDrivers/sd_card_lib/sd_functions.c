@@ -121,6 +121,13 @@ int sd_mount(void) {
 
 int sd_unmount(void) {
   FRESULT res = f_mount(NULL, sd_path, 1);
+  // Custom code added by me
+  // Need to also unlink FATFS driver for repeated mounting
+  if (FATFS_UnLinkDriverEx(sd_path, 0) != 0) {
+    printf("FATFS_LinkDriverEx failed\n");
+    printf("SD card unmounted with error!");
+  }
+  // Custom code added by me
   printf("SD card unmounted: %s\r\n", (res == FR_OK) ? "OK" : "Failed");
   return res;
 }

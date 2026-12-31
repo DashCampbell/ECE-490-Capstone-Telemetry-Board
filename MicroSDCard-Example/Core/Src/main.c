@@ -14,15 +14,19 @@
  * If no LICENSE file comes with this software, it is provided AS-IS.
  *
  ******************************************************************************
+ This SD Card example code is taken from
+ https://controllerstech.com/interface-sd-card-with-stm32-via-spi-dma/#info_box
  */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "fatfs.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <stdio.h>
+#include "fatfs.h"
+#include "sd_benchmark.h"
+#include "sd_functions.h"
+#include "stdio.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -48,7 +52,13 @@ DMA_HandleTypeDef hdma_spi3_tx;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-
+/*
+The bufr array will store the data read from a file on the SD card, which we
+will then print on the serial console. The variable br will store the number of
+bytes read from the file.
+*/
+uint8_t bufr[80];
+UINT br;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -111,8 +121,13 @@ int main(void) {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    printf("Hello Dudes! Tracing i = %d\r\n", i);
-    HAL_Delay(1000);
+    printf("Loop %d\r\n", i);
+
+    sd_mount();
+    sd_list_files();
+    sd_unmount();
+
+    HAL_Delay(5000);
     i++;
   }
   /* USER CODE END 3 */
