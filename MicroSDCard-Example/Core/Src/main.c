@@ -36,7 +36,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define max_records 20
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -123,8 +123,32 @@ int main(void) {
     /* USER CODE BEGIN 3 */
     printf("Loop %d\r\n", i);
 
+    // sd_mount();
+    // sd_list_files();
+    // sd_unmount();
+
+    // sd_mount();
+    // sd_read_file("MY_FILE.TXT", (char *)bufr, 50, &br);
+    // printf("DATA from File:::: %s\n\n", bufr);
+    // sd_unmount();
+
     sd_mount();
+    sd_write_file("FILE6.TXT", "This file is created by the cubeIDE\n");
+    sd_read_file("File6.txt", (char *)bufr, 80, &br);
+    printf("DATA from File:::: %s\n\n", bufr);
     sd_list_files();
+    sd_unmount();
+
+    // CsvRecord myrecords[max_records];
+    // int record_count = 0;
+    // sd_mount();
+    // sd_read_csv("File4.csv", myrecords, max_records, &record_count);
+    // sd_unmount();
+
+    sd_mount();
+    sd_append_file("File6.txt", "This is Appended Text\n");
+    sd_read_file("File6.txt", (char *)bufr, 80, &br);
+    printf("DATA from File:::: %s\n\n", bufr);
     sd_unmount();
 
     HAL_Delay(5000);
