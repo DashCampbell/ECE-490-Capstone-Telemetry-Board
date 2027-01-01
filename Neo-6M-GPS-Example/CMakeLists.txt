@@ -19,7 +19,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 # Set the project name
-set(CMAKE_PROJECT_NAME ECE-490-MicroSDCard-Example)
+set(CMAKE_PROJECT_NAME ECE-490-Neo-6M-GPS-Example)
 
 # Enable compile command to ease indexing with e.g. clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
@@ -45,17 +45,12 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    CustomDrivers/sd_card_lib/sd_benchmark.c
-    CustomDrivers/sd_card_lib/sd_diskio_spi.c
-    CustomDrivers/sd_card_lib/sd_functions.c
-    CustomDrivers/sd_card_lib/sd_spi.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-    CustomDrivers/sd_card_lib/
-    )
+)
 
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
