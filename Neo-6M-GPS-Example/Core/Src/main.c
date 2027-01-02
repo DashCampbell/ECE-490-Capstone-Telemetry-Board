@@ -22,9 +22,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+// #include "gps.h"
 #include "stdio.h"
 #include "stm32l4xx_hal.h"
-#include "gps.h"
+#include "stm32l4xx_hal_uart.h"
 
 /* USER CODE END Includes */
 
@@ -72,6 +73,12 @@ int _write(int file, char *ptr, int len) {
   HAL_UART_Transmit(&huart2, (uint8_t *)ptr, len, HAL_MAX_DELAY);
   return len;
 }
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+  // if (huart == GPS_USART) {
+  //   GPS_UART_CallBack();
+  // }
+}
 /* USER CODE END 0 */
 
 /**
@@ -108,13 +115,20 @@ int main(void) {
   MX_USART2_UART_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  // GPS_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1) {
-    printf("Loop ran...\r\n");
+    //   printf("Loop ran...\r\n");
+    //   GPS_t *gps = GPS_get_gps();
+    //   printf("gps (Latitude, Longitude) = (%f, %f)\r\n", gps->dec_latitude,
+    //          gps->dec_longitude);
+    //   printf("nemea (Latitude, Longitude) = (%f, %f)\r\n",
+    //   gps->nmea_latitude,
+    //          gps->nmea_longitude);
+
     HAL_Delay(1000);
     /* USER CODE END WHILE */
 

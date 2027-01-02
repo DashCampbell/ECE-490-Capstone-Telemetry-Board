@@ -46,12 +46,15 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     CustomDrivers/GPS_Module/gps.c
+    CustomDrivers/GPS_Module2/NMEA.c
+    CustomDrivers/GPS_Module2/uartRingBuffer.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     CustomDrivers/GPS_Module/
+    CustomDrivers/GPS_Modul2/
 )
 
 # Add project symbols (macros)

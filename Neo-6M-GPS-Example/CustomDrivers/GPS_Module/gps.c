@@ -40,7 +40,8 @@
 #endif
 
 uint8_t rx_data = 0;
-uint8_t rx_buffer[GPSBUFSIZE];
+// uint8_t rx_buffer[GPSBUFSIZE];
+static uint8_t rx_buffer[GPSBUFSIZE] = {0};
 uint8_t rx_index = 0;
 
 GPS_t GPS;
@@ -60,14 +61,24 @@ void GPS_Init() { HAL_UART_Receive_IT(GPS_USART, &rx_data, 1); }
 void GPS_UART_CallBack() {
   if (rx_data != '\n' && rx_index < sizeof(rx_buffer)) {
     rx_buffer[rx_index++] = rx_data;
+    // if (rx_data == '$') {
+    //   rx_index = 0;
+    //   rx_buffer[0] = '$';
+    // }
   } else {
 
 #if (GPS_DEBUG == 1)
     GPS_print((char *)rx_buffer);
 #endif
+    rx_buffer[rx_index] = 0;
 
-    if (GPS_validate((char *)rx_buffer))
-      GPS_parse((char *)rx_buffer);
+    int val = GPS_validate((char *)rx_buffer);
+    // if (GPS_validate((char *)rx_buffer))
+    // if (val) {
+    //   GPS_parse((char *)rx_buffer);
+    // }
+    printf("%s\r\n", (char *)rx_buffer);
+    GPS_parse((char *)rx_buffer);
     rx_index = 0;
     memset(rx_buffer, 0, sizeof(rx_buffer));
   }
@@ -151,3 +162,5 @@ float GPS_nmea_to_dec(float deg_coord, char nsew) {
   }
   return decimal;
 }
+
+GPS_t *GPS_get_gps() { return &GPS; }
