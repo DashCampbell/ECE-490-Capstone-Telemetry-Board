@@ -11,6 +11,10 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
+# Added by Copilot to enable float support for sscanf 
+# should be in cmake/gcc-arm-none-eabi.cmake
+# set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -u _scanf_float -u _printf_float")
+
 
 
 # Define the build type
@@ -54,7 +58,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     CustomDrivers/GPS_Module/
-    CustomDrivers/GPS_Modul2/
+    CustomDrivers/GPS_Module2/
 )
 
 # Add project symbols (macros)

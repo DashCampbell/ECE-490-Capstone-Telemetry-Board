@@ -60,11 +60,10 @@ void GPS_Init() { HAL_UART_Receive_IT(GPS_USART, &rx_data, 1); }
 
 void GPS_UART_CallBack() {
   if (rx_data != '\n' && rx_index < sizeof(rx_buffer)) {
+    // All nmea sentences begin with a $ character
+    if (rx_data == '$')
+      rx_index = 0;
     rx_buffer[rx_index++] = rx_data;
-    // if (rx_data == '$') {
-    //   rx_index = 0;
-    //   rx_buffer[0] = '$';
-    // }
   } else {
 
 #if (GPS_DEBUG == 1)
@@ -72,13 +71,8 @@ void GPS_UART_CallBack() {
 #endif
     rx_buffer[rx_index] = 0;
 
-    int val = GPS_validate((char *)rx_buffer);
-    // if (GPS_validate((char *)rx_buffer))
-    // if (val) {
-    //   GPS_parse((char *)rx_buffer);
-    // }
-    printf("%s\r\n", (char *)rx_buffer);
-    GPS_parse((char *)rx_buffer);
+    if (GPS_validate((char *)rx_buffer))
+      GPS_parse((char *)rx_buffer);
     rx_index = 0;
     memset(rx_buffer, 0, sizeof(rx_buffer));
   }
@@ -133,11 +127,14 @@ void GPS_parse(char *GPSstrParse) {
       return;
     }
   } else if (!strncmp(GPSstrParse, "$GPRMC", 6)) {
-    if (sscanf(GPSstrParse, "$GPRMC,%f,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
-               &GPS.nmea_latitude, &GPS.ns, &GPS.nmea_longitude, &GPS.ew,
-               &GPS.speed_k, &GPS.course_d, &GPS.date) >= 1)
-      return;
-
+    char c = 0;
+    if (sscanf(GPSstrParse, "$GPRMC,%f,%c,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
+               &c, &GPS.nmea_latitude, &GPS.ns, &GPS.nmea_longitude, &GPS.ew,
+               &GPS.speed_k, &GPS.course_d, &GPS.date) >= 1) {
+      GPS.dec_latitude = GPS_nmea_to_dec(GPS.nmea_latitude, GPS.ns);
+      GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+    }
+    return;
   } else if (!strncmp(GPSstrParse, "$GPGLL", 6)) {
     if (sscanf(GPSstrParse, "$GPGLL,%f,%c,%f,%c,%f,%c", &GPS.nmea_latitude,
                &GPS.ns, &GPS.nmea_longitude, &GPS.ew, &GPS.utc_time,

@@ -22,10 +22,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-// #include "gps.h"
+#include "gps.h"
 #include "stdio.h"
 #include "stm32l4xx_hal.h"
 #include "stm32l4xx_hal_uart.h"
+#include "string.h"
+// #include "uartRingBuffer.h"
+// #include "NMEA.h"
 
 /* USER CODE END Includes */
 
@@ -75,10 +78,22 @@ int _write(int file, char *ptr, int len) {
 }
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
-  // if (huart == GPS_USART) {
-  //   GPS_UART_CallBack();
-  // }
+  if (huart == GPS_USART) {
+    GPS_UART_CallBack();
+  }
 }
+
+// char GGA[100];
+// char RMC[100];
+
+// GPSSTRUCT gpsData;
+
+// int flagGGA = 0, flagRMC = 0;
+// char lcdBuffer[50];
+
+// // GGA or RMC will not be received if the VCC is not sufficient
+// int VCCTimeout = 5000;
+
 /* USER CODE END 0 */
 
 /**
@@ -115,24 +130,111 @@ int main(void) {
   MX_USART2_UART_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  // GPS_Init();
+  GPS_Init();
+
+  // Ringbuf_init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1) {
-    //   printf("Loop ran...\r\n");
-    //   GPS_t *gps = GPS_get_gps();
-    //   printf("gps (Latitude, Longitude) = (%f, %f)\r\n", gps->dec_latitude,
-    //          gps->dec_longitude);
-    //   printf("nemea (Latitude, Longitude) = (%f, %f)\r\n",
-    //   gps->nmea_latitude,
-    //          gps->nmea_longitude);
 
-    HAL_Delay(1000);
+  // Check if sscanf() is working
+  // Should print out:
+  // 10
+  // 5335.84694
+  // 2
+  int a = 0;
+  float b = 0;
+  char *ex_str = "a,10,5335.84694,,,";
+  int s = sscanf(ex_str, "a,%d,%f", &a, &b);
+  printf("%d\r\n", a);
+  printf("%f\r\n", b);
+  printf("%d\r\n", s);
+
+  while (1) {
+    printf("Loop ran...\r\n");
+    GPS_t gps = *GPS_get_gps();
+    printf("gps (Latitude, Longitude) = (%f, %f)\r\n", gps.dec_latitude,
+           gps.dec_longitude);
+    printf("nemea (Latitude, Longitude) = (%f, %f)\r\n", gps.nmea_latitude,
+           gps.nmea_longitude);
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    // if (Wait_for("GGA") == 1) {
+
+    //   VCCTimeout =
+    //       5000; // Reset the VCC Timeout indicating the GGA is being received
+
+    //   Copy_upto("*", GGA);
+    //   if (decodeGGA(GGA, &gpsData.ggastruct) == 0)
+    //     flagGGA = 2; // 2 indicates the data is valid
+    //   else
+    //     flagGGA = 1; // 1 indicates the data is invalid
+    // }
+
+    // if (Wait_for("RMC") == 1) {
+
+    //   VCCTimeout =
+    //       5000; // Reset the VCC Timeout indicating the RMC is being received
+
+    //   Copy_upto("*", RMC);
+    //   if (decodeRMC(RMC, &gpsData.rmcstruct) == 0)
+    //     flagRMC = 2; // 2 indicates the data is valid
+    //   else
+    //     flagRMC = 1; // 1 indicates the data is invalid
+    // }
+
+    // if ((flagGGA == 2) | (flagRMC == 2)) {
+    //   // lcd_put_cur(0, 0);
+    //   sprintf(lcdBuffer, "%02d:%02d:%02d, %02d%02d%02d",
+    //           gpsData.ggastruct.tim.hour, gpsData.ggastruct.tim.min,
+    //           gpsData.ggastruct.tim.sec, gpsData.rmcstruct.date.Day,
+    //           gpsData.rmcstruct.date.Mon, gpsData.rmcstruct.date.Yr);
+    //   // lcd_send_string(lcdBuffer);
+    //   printf("%s\r\n", lcdBuffer);
+    //   memset(lcdBuffer, '\0', 50);
+    //   // lcd_put_cur(1, 0);
+    //   sprintf(lcdBuffer, "%.2f%c, %.2f%c  ",
+    //   gpsData.ggastruct.lcation.latitude,
+    //           gpsData.ggastruct.lcation.NS,
+    //           gpsData.ggastruct.lcation.longitude,
+    //           gpsData.ggastruct.lcation.EW);
+    //   printf("%s\r\n", lcdBuffer);
+    //   // lcd_send_string(lcdBuffer);
+    // }
+
+    // else if ((flagGGA == 1) | (flagRMC == 1)) {
+    //   // Instead of clearing the display, it's better if we print spaces.
+    //   // This will avoid the "refreshing" part
+    //   // lcd_put_cur(0, 0);
+    //   // lcd_send_string("   NO FIX YET   ");
+    //   printf("   NO FIX YET   \r\n");
+    //   // lcd_put_cur(1, 0);
+    //   printf("   Please wait   \r\n");
+    //   // lcd_send_string("   Please wait  ");
+    // }
+
+    // if (VCCTimeout <= 0) {
+    //   VCCTimeout = 5000; // Reset the timeout
+
+    //   // reset flags
+    //   flagGGA = flagRMC = 0;
+
+    //   // You are here means the VCC is less, or maybe there is some
+    //   connection
+    //   // issue Check the VCC, also you can try connecting to the external 5V
+
+    //   // lcd_put_cur(0, 0);
+    //   // lcd_send_string("    VCC Issue   ");
+    //   printf("   VCC Issue   \r\n");
+    //   // lcd_put_cur(1, 0);
+    //   printf("Check connection\r\n");
+    //   // lcd_send_string("Check Connection");
+    // }
+    // printf("End of loop reached");
+    HAL_Delay(1000);
   }
   /* USER CODE END 3 */
 }
